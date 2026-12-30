@@ -1,0 +1,5 @@
+# Runtime dependencies (Python 3.11+). Latest stable on PyPI as of 2026-12-30.
+fastapi==0.170.6
+pydantic==2.14.4
+tortoise-orm==1.2.0
+uvicorn==0.58.0

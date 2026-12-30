@@ -42,7 +42,7 @@ A FastAPI application implementing a Todo CRUD API with Tortoise ORM and SQLite.
 
 ### Prerequisites
 
-- Python 3.8+
+- Python 3.11+ (tested on 3.15)
 
 ### Installation
 
@@ -55,7 +55,7 @@ source env/bin/activate  # Linux/Mac
 
 # Install dependencies
 pip install --upgrade pip
-pip install fastapi uvicorn tortoise-orm python-multipart
+pip install -r requirements.txt
 
 # Run the application
 uvicorn main:app --reload
@@ -85,8 +85,9 @@ FastAPI/
 ├── store.db-wal        # SQLite write-ahead log (gitignored)
 ├── env/                # Python virtual environment (gitignored)
 ├── __pycache__/        # Python bytecode cache (gitignored)
+├── requirements.txt    # Pinned runtime dependencies
 ├── .gitpod.yml         # Gitpod configuration
-└── .gitignore          # Should ignore env/, __pycache__/, *.pyc, store.db*
+└── .gitignore          # Ignores env/, venv/, .venv/, __pycache__/, *.pyc, store.db*
 ```
 
 ## Dependencies
@@ -96,10 +97,11 @@ FastAPI/
 | `fastapi` | Web framework |
 | `uvicorn` | ASGI server |
 | `tortoise-orm` | Async ORM for SQLite |
-| `python-multipart` | Form data parsing |
+| `pydantic` | Request/response models |
+
+Exact versions are pinned in `requirements.txt`.
 
 ## Notes
 
-- SQLite database (`store.db`) is committed to the repository — should be gitignored in production use.
-- No `requirements.txt` or `pyproject.toml` — dependencies are listed in `.gitpod.yml` and `command_line.md`.
+- The SQLite database (`store.db*`) is created on startup (`generate_schemas=True`) and is not tracked in git.
 - README was a 46-byte stub ("# FastiApi" with doc links) before this rewrite.

@@ -2,7 +2,6 @@
 ``pip install virtualenv``
 python -m venv env
 source env/bin/activate
-pip install fastapi
 python -m pip install --upgrade pip
-pip install uvicorn
+pip install -r requirements.txt
 uvicorn main:app --reload

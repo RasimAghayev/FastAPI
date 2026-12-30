@@ -2,7 +2,7 @@ from tortoise import fields,models
 from tortoise.contrib.pydantic import pydantic_model_creator
 
 class Todo(models.Model):
-    id=fields.IntField(pk=True)
+    id=fields.IntField(primary_key=True)
     todo=fields.CharField(max_length=250)
     due_date=fields.CharField(max_length=250)
     class PydanticMeta:

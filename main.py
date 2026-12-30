@@ -1,8 +1,15 @@
 from typing import List
 from fastapi import FastAPI,HTTPException
 from models import Todo,Todo_Pydantic,TodoIn_Pydantic
-from tortoise.contrib.fastapi import HTTPNotFoundError,register_tortoise
+from tortoise.contrib.fastapi import register_tortoise
 from pydantic import BaseModel
+
+
+# tortoise-orm removed HTTPNotFoundError in 0.24; same shape as its old model.
+class HTTPNotFoundError(BaseModel):
+    detail: str
+
+
 class Message(BaseModel):
     message:str
 

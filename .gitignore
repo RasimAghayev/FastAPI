@@ -1,0 +1,16 @@
+# Python virtual environments (dependencies live in requirements.txt)
+env/
+venv/
+.venv/
+
+# Bytecode and tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local SQLite database, created on startup
+store.db
+store.db-shm
+store.db-wal
