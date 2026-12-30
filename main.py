@@ -31,7 +31,7 @@ async def update(id:int,todo:TodoIn_Pydantic):
 async def delete(id:int):
     delete_obj= await Todo.filter(id=id).delete()
     if not delete_obj:
-        raise HTTPException(status=404,detail="This todo is not found")
+        raise HTTPException(status_code=404,detail="This todo is not found")
     return Message(message="Successfully Deleted")
 
 
