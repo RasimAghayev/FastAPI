@@ -1,0 +1,4 @@
+# Python virtual environments (never commit them; dependencies live in requirements.txt)
+env/
+venv/
+.venv/
