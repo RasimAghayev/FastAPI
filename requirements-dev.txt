@@ -1,0 +1,4 @@
+# Test dependencies. Latest stable on PyPI as of 2026-12-30.
+-r requirements.txt
+pytest==9.2.0
+httpx2==2.18.4
