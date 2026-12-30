@@ -14,3 +14,14 @@ updates:
     groups:
       actions:
         patterns: ["*"]
+
+  - package-ecosystem: "pip"
+    directories: ["/"]   # requirements.txt + requirements-dev.txt
+    target-branch: "preview"
+    schedule: { interval: "weekly", day: "monday", time: "06:00", timezone: "Asia/Baku" }
+    cooldown: { default-days: 7 }
+    labels: ["dependencies", "python"]
+    commit-message: { prefix: "deps", include: "scope" }
+    groups:
+      python:
+        patterns: ["*"]
